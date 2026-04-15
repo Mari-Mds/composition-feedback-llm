@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Composition Feedback — CEFR</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Composition Feedback</h1>
+      <p class="subtitle">CEFR-aligned feedback for English teachers</p>
+    </header>
+
+    <main>
+      <section class="input-card">
+        <form id="eval-form">
+          <label for="level">Expected student level (CEFR)</label>
+          <select id="level" name="level" required>
+            <option value="A1">A1 — Beginner</option>
+            <option value="A2">A2 — Elementary</option>
+            <option value="B1" selected>B1 — Intermediate</option>
+            <option value="B2">B2 — Upper Intermediate</option>
+            <option value="C1">C1 — Advanced</option>
+            <option value="C2">C2 — Proficient</option>
+          </select>
+
+          <label for="composition">Student composition</label>
+          <textarea
+            id="composition"
+            name="composition"
+            rows="12"
+            placeholder="Paste the student's composition here…"
+            required
+          ></textarea>
+
+          <div class="actions">
+            <button type="button" id="load-sample" class="secondary">
+              Load example
+            </button>
+            <button type="submit" id="submit-btn">Evaluate</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="status" class="status hidden"></section>
+
+      <section id="results" class="results hidden">
+        <article class="card level-card">
+          <h2>Level alignment</h2>
+          <div class="level-row">
+            <div><span class="label">Expected</span><span id="lvl-expected" class="pill"></span></div>
+            <div><span class="label">Observed</span><span id="lvl-observed" class="pill"></span></div>
+          </div>
+          <p id="lvl-explanation"></p>
+        </article>
+
+        <article class="card motivational">
+          <h2>A word of encouragement</h2>
+          <p id="motivational"></p>
+        </article>
+
+        <article class="card">
+          <h2>Strengths</h2>
+          <ul id="strengths"></ul>
+        </article>
+
+        <article class="card">
+          <h2>Corrections</h2>
+          <div id="corrections"></div>
+        </article>
+
+        <article class="card">
+          <h2>Areas to work on next</h2>
+          <ul id="areas"></ul>
+        </article>
+
+        <article class="card">
+          <h2>Suggested rewrite</h2>
+          <p id="rewrite" class="rewrite"></p>
+        </article>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
